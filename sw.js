@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gadir-license-v2';
+const CACHE_NAME = 'gadir-license-v3';
 const FILES_TO_CACHE = [
   './',
   './license_gen_mobile.html',
