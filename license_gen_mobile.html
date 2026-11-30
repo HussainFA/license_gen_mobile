@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#2980b9">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Ghadir Tools">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <title>Ghadir License & Reset Generator</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e8eef4 100%);
+            min-height: 100vh; color: #2c3e50; font-size: 14px;
+            padding-bottom: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            color: white; padding: 20px 20px 16px; text-align: center;
+            border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
+            box-shadow: 0 4px 12px rgba(41, 128, 185, 0.3);
+            margin-bottom: 12px;
+        }
+        header h1 { font-size: 20px; margin-bottom: 4px; }
+        header p { font-size: 11px; opacity: 0.9; }
+        .tabs {
+            display: flex; gap: 6px; padding: 0 12px; margin-bottom: 12px;
+        }
+        .tab-btn {
+            flex: 1; padding: 12px; border: none; border-radius: 12px;
+            background: #ecf0f1; color: #7f8c8d; font-size: 13px;
+            font-weight: 700; cursor: pointer; font-family: inherit;
+        }
+        .tab-btn.active {
+            background: white; color: #2980b9;
+            box-shadow: 0 4px 12px rgba(41, 128, 185, 0.15);
+        }
+        .tab-content { display: none; padding: 0 12px; }
+        .tab-content.active { display: block; }
+        .card {
+            background: white; border-radius: 16px; padding: 16px;
+            margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+        .card h2 {
+            font-size: 14px; color: #2980b9; margin-bottom: 12px;
+            font-weight: 600;
+        }
+        label {
+            display: block; font-size: 12px; color: #34495e;
+            font-weight: 600; margin-bottom: 6px; margin-top: 10px;
+        }
+        label:first-of-type { margin-top: 0; }
+        input[type="text"], input[type="password"], select, textarea {
+            width: 100%; padding: 12px; border: 2px solid #e1e8ed;
+            border-radius: 10px; font-size: 14px; color: #2c3e50;
+            background: #f8fafb; font-family: inherit;
+            transition: border-color 0.2s; -webkit-appearance: none;
+            appearance: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: #3498db; background: white;
+        }
+        input[readonly] { background: #ecf0f1; color: #7f8c8d; }
+        input:disabled { background: #ecf0f1; color: #bdc3c7; }
+        .input-group { display: flex; gap: 6px; }
+        .input-group input { flex: 1; }
+        .input-group button {
+            padding: 12px 14px; border: 2px solid #e1e8ed;
+            background: #f8fafb; border-radius: 10px; font-size: 13px;
+            font-weight: 600; color: #2c3e50; cursor: pointer;
+        }
+        .input-group button:active { background: #d5dbdb; }
+        .file-input-wrapper { position: relative; }
+        .file-input-wrapper input[type="file"] {
+            position: absolute; opacity: 0; pointer-events: none;
+        }
+        .file-label {
+            display: block; padding: 14px; border: 2px dashed #3498db;
+            border-radius: 10px; text-align: center; color: #2980b9;
+            font-weight: 600; font-size: 13px; background: #eaf6fd;
+            cursor: pointer;
+        }
+        .file-label:active { background: #d6eaf8; }
+        .status {
+            font-size: 12px; margin-top: 8px; padding: 8px;
+            border-radius: 8px; text-align: center;
+        }
+        .status.success { background: #eafaf1; color: #27ae60; }
+        .status.error { background: #fdecea; color: #c0392b; }
+        .date-btn {
+            width: 100%; padding: 12px; border: 2px solid #e1e8ed;
+            background: #f8fafb; border-radius: 10px; font-size: 14px;
+            font-weight: 600; color: #2c3e50; cursor: pointer;
+            text-align: center; font-family: inherit;
+            display: flex; align-items: center;
+            justify-content: center; gap: 8px;
+        }
+        .date-btn:active { border-color: #3498db; background: white; }
+        .date-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .generate-btn {
+            width: 100%; padding: 16px;
+            background: linear-gradient(135deg, #27ae60 0%, #1e8449 100%);
+            color: white; border: none; border-radius: 12px;
+            font-size: 16px; font-weight: bold; cursor: pointer;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.35);
+            font-family: inherit;
+        }
+        .generate-btn.reset {
+            background: linear-gradient(135deg, #e67e22 0%, #d35400 100%);
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.35);
+        }
+        .generate-btn:active { transform: scale(0.98); }
+        .generate-btn:disabled {
+            background: #bdc3c7; box-shadow: none; cursor: not-allowed;
+        }
+        .button-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .secondary-btn {
+            flex: 1; min-width: 90px; padding: 12px;
+            background: #f8fafb; border: 2px solid #e1e8ed;
+            border-radius: 10px; font-size: 13px; font-weight: 600;
+            color: #2c3e50; cursor: pointer; font-family: inherit;
+        }
+        .secondary-btn:active { background: #d5dbdb; }
+        .secondary-btn.primary {
+            background: #3498db; color: white; border-color: #2980b9;
+        }
+        .secondary-btn.primary:active { background: #2980b9; }
+        .secondary-btn.success {
+            background: #27ae60; color: white; border-color: #1e8449;
+        }
+        .secondary-btn.success:active { background: #1e8449; }
+        .secondary-btn.danger {
+            background: #fef2f2; color: #991b1b; border-color: #fecaca;
+        }
+        .secondary-btn.danger:active { background: #fee2e2; }
+        textarea {
+            min-height: 100px; resize: vertical;
+            font-family: 'Consolas', monospace; font-size: 11px;
+            direction: ltr; text-align: left;
+        }
+        .hidden { display: none !important; }
+        .code-display {
+            font-family: Consolas, monospace; font-size: 26px;
+            font-weight: bold; letter-spacing: 6px;
+            color: #e67e22; background: #fffaf0;
+            border: 2px dashed #e67e22; border-radius: 10px;
+            padding: 18px; text-align: center; margin: 12px 0;
+            -webkit-user-select: all; user-select: all;
+            word-break: break-all;
+        }
+        .info-line {
+            font-size: 11px; color: #7f8c8d; margin: 4px 0;
+            line-height: 1.6;
+        }
+        .info-line b { color: #2c3e50; }
+        .warning-box {
+            background: #fffbeb; border-right: 4px solid #f59e0b;
+            border-radius: 8px; padding: 12px;
+            font-size: 11px; color: #92400e;
+            line-height: 1.6; margin-top: 12px;
+        }
+        .history-item {
+            background: #f8fafb; border: 1px solid #e1e8ed;
+            border-radius: 8px; padding: 10px; margin-bottom: 8px;
+            font-size: 11px; cursor: pointer;
+        }
+        .history-item:active { background: #eaf6fd; }
+        .history-item .h-code {
+            font-family: Consolas, monospace; font-weight: bold;
+            color: #e67e22; font-size: 13px;
+        }
+        .modal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.5); display: flex;
+            align-items: center; justify-content: center;
+            z-index: 1000; padding: 20px;
+        }
+        .modal-content {
+            background: white; border-radius: 16px; width: 100%;
+            max-width: 400px; overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            max-height: 90vh; overflow-y: auto;
+        }
+        .copy-modal-content { padding: 20px; }
+        .copy-modal-content h3 {
+            font-size: 15px; color: #2c3e50; margin-bottom: 12px;
+        }
+        .copy-modal-content p {
+            font-size: 12px; color: #7f8c8d;
+            margin-bottom: 12px; line-height: 1.6;
+        }
+        .copy-modal-content textarea {
+            width: 100%; min-height: 150px; margin-bottom: 12px;
+            background: white; border: 2px solid #3498db;
+            padding: 10px; font-size: 11px;
+            -webkit-user-select: text; user-select: text;
+        }
+        .copy-modal-content .close-btn {
+            width: 100%; padding: 12px; background: #3498db;
+            color: white; border: none; border-radius: 10px;
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            font-family: inherit;
+        }
+        .calendar-header {
+            background: linear-gradient(135deg, #2980b9 0%, #3498db 100%);
+            color: white; padding: 16px; display: flex;
+            justify-content: space-between; align-items: center;
+        }
+        .calendar-header button {
+            background: rgba(255, 255, 255, 0.2); border: none;
+            color: white; width: 40px; height: 40px;
+            border-radius: 50%; font-size: 22px; cursor: pointer;
+        }
+        .calendar-header h3 { font-size: 17px; text-align: center; }
+        .calendar-header p {
+            font-size: 11px; text-align: center;
+            opacity: 0.85; margin-top: 2px;
+        }
+        .weekdays {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            padding: 10px 12px 4px; gap: 2px;
+        }
+        .weekdays span {
+            text-align: center; font-size: 12px;
+            font-weight: 700; color: #7f8c8d; padding: 4px 0;
+        }
+        .weekdays span:last-child { color: #e74c3c; }
+        .days-grid {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            padding: 4px 12px 12px; gap: 4px;
+        }
+        .day-btn {
+            aspect-ratio: 1; border: 1px solid #ecf0f1;
+            background: white; border-radius: 50%; font-size: 13px;
+            font-weight: 700; color: #2c3e50; cursor: pointer;
+            font-family: inherit;
+        }
+        .day-btn.weekend {
+            background: #fdecea; color: #c0392b; border-color: #f5b7b1;
+        }
+        .day-btn.today {
+            background: #eaf6fd; color: #1a5490;
+            border: 2px solid #3498db;
+        }
+        .day-btn.selected {
+            background: #3498db; color: white;
+            border: 2px solid #2980b9;
+        }
+        .day-btn:active { transform: scale(0.9); }
+        .calendar-buttons {
+            display: flex; gap: 8px; padding: 12px;
+            border-top: 1px solid #ecf0f1;
+        }
+        .calendar-buttons button {
+            flex: 1; padding: 12px; border: none; border-radius: 10px;
+            font-size: 13px; font-weight: 600; cursor: pointer;
+            font-family: inherit;
+        }
+        #todayBtn {
+            background: #eaf6fd; color: #2980b9;
+            border: 2px solid #3498db;
+        }
+        #cancelBtn { background: #ecf0f1; color: #7f8c8d; }
+        .toast {
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%); background: #2c3e50;
+            color: white; padding: 12px 24px; border-radius: 25px;
+            font-size: 13px; font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            z-index: 2000; animation: slideUp 0.3s ease;
+            max-width: 90vw;
+        }
+        @keyframes slideUp {
+            from { transform: translate(-50%, 20px); opacity: 0; }
+            to { transform: translate(-50%, 0); opacity: 1; }
+        }
+        .toast.success { background: #27ae60; }
+        .toast.error { background: #c0392b; }
+        .toast.info { background: #3498db; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🔑 ابزار Ghadir</h1>
+        <p>License & Reset Code Generator</p>
+    </header>
+
+    <nav class="tabs">
+        <button class="tab-btn active" data-tab="license">🔑 لایسنس</button>
+        <button class="tab-btn" data-tab="reset">🔓 کد ریست</button>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- تب ۱: صدور لایسنس -->
+    <!-- ============================================================ -->
+    <div id="tab-license" class="tab-content active">
+        <section class="card">
+            <h2>🗝️ کلید خصوصی</h2>
+            <div class="file-input-wrapper">
+                <input type="file" id="keyFile" accept=".pem,.txt,.key,*/*">
+                <label for="keyFile" class="file-label">📂 بارگذاری private_key.pem</label>
+            </div>
+            <p id="keyStatus" class="status hidden"></p>
+        </section>
+
+        <section class="card">
+            <h2>👤 مشخصات مشتری</h2>
+            <label>نام مشتری</label>
+            <input type="text" id="customer" placeholder="مثلاً: شرکت نمونه">
+
+            <label>HWID</label>
+            <div class="input-group">
+                <input type="text" id="hwid" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19">
+                <button type="button" id="pasteBtn">📋</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📅 نوع لایسنس</h2>
+            <label>نوع</label>
+            <select id="licenseType">
+                <option value="perpetual">♾️ دائمی (بدون انقضا)</option>
+                <option value="subscription">⏳ دوره‌ای (با تاریخ انقضا)</option>
+            </select>
+
+            <div id="dateSection" class="hidden">
+                <label>تاریخ انقضا (شمسی)</label>
+                <button type="button" id="dateBtn" class="date-btn">
+                    📅 <span id="dateText">1403/09/15</span>
+                </button>
+            </div>
+        </section>
+
+        <button id="generateBtn" class="generate-btn">💾 تولید و ذخیره لایسنس</button>
+
+        <section class="card hidden" id="resultCard">
+            <h2>📄 لایسنس تولیدشده</h2>
+            <textarea id="result" readonly></textarea>
+            <div class="button-row" style="margin-top: 8px;">
+                <button type="button" id="copyBtn" class="secondary-btn primary">📋 کپی</button>
+                <button type="button" id="shareBtn" class="secondary-btn success">📤 اشتراک</button>
+                <button type="button" id="saveBtn" class="secondary-btn">💾 ذخیره</button>
+            </div>
+            <div class="warning-box">
+                💡 <strong>نکته:</strong> اگر فایل با پسوند <code>.lic.txt</code> ذخیره شد،
+                اسمش را به <code>.lic</code> تغییر بده.
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- تب ۲: تولید کد ریست -->
+    <!-- ============================================================ -->
+    <div id="tab-reset" class="tab-content">
+        <section class="card">
+            <h2>📝 مشخصات</h2>
+
+            <label>نام مشتری (اختیاری)</label>
+            <input type="text" id="resetCustomer" placeholder="مثلاً: شرکت نمونه">
+
+            <label>HWID</label>
+            <div class="input-group">
+                <input type="text" id="resetHwid" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19">
+                <button type="button" id="resetPasteBtn">📋</button>
+            </div>
+
+            <label>تاریخ تولید</label>
+            <select id="resetDateType">
+                <option value="today">📅 امروز (پیشنهادی)</option>
+                <option value="custom">📆 تاریخ دلخواه</option>
+            </select>
+
+            <div id="resetCustomDateSection" class="hidden">
+                <label>تاریخ دلخواه (YYYY-MM-DD)</label>
+                <input type="text" id="resetCustomDate" placeholder="2025-12-01">
+            </div>
+
+            <label>یادداشت (اختیاری)</label>
+            <input type="text" id="resetNote" placeholder="مثلاً: مشتری زنگ زد...">
+        </section>
+
+        <button id="resetGenerateBtn" class="generate-btn reset">🔓 تولید کد ریست</button>
+
+        <section class="card hidden" id="resetResultCard">
+            <h2>📄 کد ریست تولیدشده</h2>
+            <div id="resetCodeDisplay" class="code-display"></div>
+            <div id="resetInfoDisplay" class="info-line"></div>
+
+            <div class="button-row" style="margin-top: 8px;">
+                <button type="button" id="resetCopyBtn" class="secondary-btn primary">📋 کپی کد</button>
+                <button type="button" id="resetCopyMsgBtn" class="secondary-btn success">💬 کپی پیام</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>📚 تاریخچه</h2>
+            <div id="resetHistory"></div>
+            <div class="button-row" style="margin-top: 8px;">
+                <button type="button" id="clearResetHistoryBtn" class="secondary-btn danger">🗑️ پاک کردن تاریخچه</button>
+            </div>
+        </section>
+
+        <div class="warning-box">
+            ⚠️ <strong>توجه:</strong> هر کد فقط <strong>یک بار</strong> قابل استفاده است.
+            این ابزار را <strong>هرگز</strong> به مشتری ندهید.
+        </div>
+    </div>
+
+    <!-- Modal تقویم -->
+    <div id="calendarModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="calendar-header">
+                <button id="prevMonth">‹</button>
+                <div>
+                    <h3 id="monthLabel"></h3>
+                    <p id="yearLabel"></p>
+                </div>
+                <button id="nextMonth">›</button>
+            </div>
+            <div class="weekdays">
+                <span>ش</span><span>ی</span><span>د</span><span>س</span>
+                <span>چ</span><span>پ</span><span>ج</span>
+            </div>
+            <div id="daysGrid" class="days-grid"></div>
+            <div class="calendar-buttons">
+                <button id="todayBtn">📍 امروز</button>
+                <button id="cancelBtn">انصراف</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal کپی دستی -->
+    <div id="copyModal" class="modal hidden">
+        <div class="modal-content copy-modal-content">
+            <h3>📋 کپی دستی</h3>
+            <p>دکمه کپی کار نکرد. لطفاً متن زیر را انتخاب و کپی کنید.</p>
+            <textarea id="copyFallbackText" readonly></textarea>
+            <button class="close-btn" onclick="closeCopyModal()">بستن</button>
+        </div>
+    </div>
+
+    <script>
+        // ═══════════════════════════════════════════════════════
+        // 🔒 کلید مخفی کد ریست (باید دقیقاً با license_client.py یکسان باشد)
+        // ═══════════════════════════════════════════════════════
+        const RESET_SECRET_HEX = '8a4d2f9c1e5b7a3d6f8c4e2b9d5a7f3c1e8b6d4a2f9c7e5b3d1a8f6c4e2b9d7a';
+
+        function hexToBytes(hex) {
+            const bytes = new Uint8Array(hex.length / 2);
+            for (let i = 0; i < hex.length; i += 2) {
+                bytes[i / 2] = parseInt(hex.substr(i, 2), 16);
+            }
+            return bytes;
+        }
+
+        const RESET_SECRET_BYTES = hexToBytes(RESET_SECRET_HEX);
+
+        // ═══════════════════════════════════════════════════════
+        // 📅 تبدیل تاریخ
+        // ═══════════════════════════════════════════════════════
+
+        function g2j(gy, gm, gd) {
+            const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+            let jy = (gy <= 1600) ? 0 : 979;
+            gy -= (gy <= 1600) ? 621 : 1600;
+            const gy2 = (gm > 2) ? (gy + 1) : gy;
+            let days = (365*gy) + Math.floor((gy2+3)/4) - Math.floor((gy2+99)/100) + Math.floor((gy2+399)/400) - 80 + gd + g_d_m[gm-1];
+            jy += 33 * Math.floor(days/12053);
+            days %= 12053;
+            jy += 4 * Math.floor(days/1461);
+            days %= 1461;
+            if (days > 365) {
+                jy += Math.floor((days-1)/365);
+                days = (days-1) % 365;
+            }
+            const jm = (days < 186) ? 1 + Math.floor(days/31) : 7 + Math.floor((days-186)/30);
+            const jd = 1 + ((days < 186) ? (days%31) : ((days-186)%30));
+            return [jy, jm, jd];
+        }
+
+        function j2g(jy, jm, jd) {
+            let gy = (jy <= 979) ? 621 : 1600;
+            jy -= (jy <= 979) ? 0 : 979;
+            let days = (365*jy) + (Math.floor(jy/33)*8) + Math.floor(((jy%33)+3)/4) + 78 + jd + ((jm<7) ? (jm-1)*31 : ((jm-7)*30)+186);
+            gy += 400 * Math.floor(days/146097);
+            days %= 146097;
+            if (days > 36524) {
+                gy += 100 * Math.floor(--days/36524);
+                days %= 36524;
+                if (days >= 365) days++;
+            }
+            gy += 4 * Math.floor(days/1461);
+            days %= 1461;
+            if (days > 365) {
+                gy += Math.floor((days-1)/365);
+                days = (days-1) % 365;
+            }
+            let gd = days + 1;
+            const sal_a = [0,31,((gy%4===0 && gy%100!==0)||(gy%400===0))?29:28,31,30,31,30,31,31,30,31,30,31];
+            let gm;
+            for (gm = 0; gm < 13; gm++) {
+                const v = sal_a[gm];
+                if (gd <= v) break;
+                gd -= v;
+            }
+            return [gy, gm, gd];
+        }
+
+        function daysInJalaliMonth(jy, jm) {
+            if (jm <= 6) return 31;
+            if (jm <= 11) return 30;
+            const isLeap = ((jy+12)%33)%4 === 1;
+            return isLeap ? 30 : 29;
+        }
+
+        function firstWeekdayOfJalali(jy, jm) {
+            const [gy, gm, gd] = j2g(jy, jm, 1);
+            const d = new Date(gy, gm-1, gd);
+            return (d.getDay() + 1) % 7;
+        }
+
+        function todayJalali() {
+            const d = new Date();
+            return g2j(d.getFullYear(), d.getMonth()+1, d.getDate());
+        }
+
+        function todayGregorianISO() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // 🛠️ ابزارها
+        // ═══════════════════════════════════════════════════════
+
+        function b64urlEncode(bytes) {
+            let binary = '';
+            for (let i = 0; i < bytes.length; i++) {
+                binary += String.fromCharCode(bytes[i]);
+            }
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=/g, '');
+        }
+
+        function randomHex(nBytes) {
+            const arr = new Uint8Array(nBytes);
+            crypto.getRandomValues(arr);
+            return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function normalizeHwid(hwid) {
+            hwid = hwid.trim().toUpperCase().replace(/\s/g, '');
+            if (hwid.includes('-')) return hwid;
+            if (hwid.length === 16) {
+                return `${hwid.slice(0,4)}-${hwid.slice(4,8)}-${hwid.slice(8,12)}-${hwid.slice(12,16)}`;
+            }
+            return hwid;
+        }
+
+        async function importPrivateKey(pem) {
+            const pemContents = pem
+                .replace(/-----BEGIN [^-]+-----/g, '')
+                .replace(/-----END [^-]+-----/g, '')
+                .replace(/\s+/g, '');
+            const binaryDer = Uint8Array.from(atob(pemContents), c => c.charCodeAt(0));
+            return await crypto.subtle.importKey(
+                'pkcs8', binaryDer,
+                { name: 'RSA-PSS', hash: 'SHA-256' },
+                false, ['sign']
+            );
+        }
+
+        function stableStringify(obj) {
+            const keys = Object.keys(obj).sort();
+            const parts = keys.map(k => {
+                return JSON.stringify(k) + ':' + JSON.stringify(obj[k]);
+            });
+            return '{' + parts.join(',') + '}';
+        }
+
+        async function generateLicense(privateKey, customer, hwid, type, expiresISO) {
+            const payload = {
+                v: 1,
+                id: randomHex(6),
+                customer: customer,
+                hwid: hwid.toUpperCase().replace(/\s/g, ''),
+                type: type,
+                issued: todayGregorianISO(),
+                expires: type === 'subscription' ? expiresISO : null
+            };
+            const payloadStr = stableStringify(payload);
+            const payloadBytes = new TextEncoder().encode(payloadStr);
+            const signature = await crypto.subtle.sign(
+                { name: 'RSA-PSS', saltLength: 32 },
+                privateKey, payloadBytes
+            );
+            const sigBytes = new Uint8Array(signature);
+            return b64urlEncode(payloadBytes) + '.' + b64urlEncode(sigBytes);
+        }
+
+        async function computeResetCode(hwid, dateISO) {
+            const message = `${normalizeHwid(hwid)}|${dateISO}`;
+            const enc = new TextEncoder();
+            const key = await crypto.subtle.importKey(
+                'raw', RESET_SECRET_BYTES,
+                { name: 'HMAC', hash: 'SHA-256' },
+                false, ['sign']
+            );
+            const sig = await crypto.subtle.sign('HMAC', key, enc.encode(message));
+            const bytes = new Uint8Array(sig);
+            const hex = Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+            const raw = hex.slice(0, 12);
+            return `${raw.slice(0,4)}-${raw.slice(4,8)}-${raw.slice(8,12)}`;
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // 🎯 State
+        // ═══════════════════════════════════════════════════════
+
+        const state = {
+            privateKey: null,
+            selectedDate: todayJalali(),
+            calendarYear: 0,
+            calendarMonth: 0,
+            currentFilename: '',
+            resetCurrentCode: '',
+            resetCurrentHwid: '',
+            resetCurrentCustomer: '',
+        };
+
+        function $(id) { return document.getElementById(id); }
+
+        function showToast(msg, type = 'success') {
+            const t = document.createElement('div');
+            t.className = 'toast ' + type;
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // 🎨 Tabs
+        // ═══════════════════════════════════════════════════════
+
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabName = btn.dataset.tab;
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                btn.classList.add('active');
+                $(`tab-${tabName}`).classList.add('active');
+            });
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 📋 Clipboard
+        // ═══════════════════════════════════════════════════════
+
+        async function copyTextToClipboard(text) {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    await navigator.clipboard.writeText(text);
+                    return true;
+                }
+            } catch (e) {}
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, 99999);
+                const ok = document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (ok) return true;
+            } catch (e) {}
+            return false;
+        }
+
+        function showCopyFallbackModal(text) {
+            $('copyFallbackText').value = text;
+            $('copyModal').classList.remove('hidden');
+            setTimeout(() => {
+                const ta = $('copyFallbackText');
+                ta.focus();
+                ta.select();
+                ta.setSelectionRange(0, text.length);
+            }, 200);
+        }
+
+        function closeCopyModal() {
+            $('copyModal').classList.add('hidden');
+        }
+
+        // ═══════════════════════════════════════════════════════
+        // 🗝️ لایسنس: Key
+        // ═══════════════════════════════════════════════════════
+
+        $('keyFile').addEventListener('change', async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                if (!text.includes('PRIVATE KEY')) throw new Error('فایل معتبر نیست');
+                state.privateKey = await importPrivateKey(text);
+                const status = $('keyStatus');
+                status.className = 'status success';
+                status.textContent = '✅ کلید با موفقیت بارگذاری شد';
+                status.classList.remove('hidden');
+                showToast('کلید بارگذاری شد', 'success');
+            } catch (err) {
+                const status = $('keyStatus');
+                status.className = 'status error';
+                status.textContent = '❌ ' + err.message;
+                status.classList.remove('hidden');
+                state.privateKey = null;
+            }
+        });
+
+        $('pasteBtn').addEventListener('click', async () => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    const text = await navigator.clipboard.readText();
+                    $('hwid').value = text.trim();
+                    showToast('HWID پیست شد');
+                    return;
+                }
+            } catch (e) {}
+            showToast('دسترسی نداریم — دستی وارد کنید', 'error');
+        });
+
+        $('resetPasteBtn').addEventListener('click', async () => {
+            try {
+                if (navigator.clipboard && window.isSecureContext) {
+                    const text = await navigator.clipboard.readText();
+                    $('resetHwid').value = text.trim();
+                    showToast('HWID پیست شد');
+                    return;
+                }
+            } catch (e) {}
+            showToast('دسترسی نداریم — دستی وارد کنید', 'error');
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 📅 لایسنس: Date
+        // ═══════════════════════════════════════════════════════
+
+        $('licenseType').addEventListener('change', (e) => {
+            const isSub = e.target.value === 'subscription';
+            $('dateSection').classList.toggle('hidden', !isSub);
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 📅 تقویم
+        // ═══════════════════════════════════════════════════════
+
+        function renderCalendar() {
+            const jy = state.calendarYear;
+            const jm = state.calendarMonth;
+            const months = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+            $('monthLabel').textContent = months[jm-1];
+            $('yearLabel').textContent = 'سال ' + jy;
+            const grid = $('daysGrid');
+            grid.innerHTML = '';
+            const days = daysInJalaliMonth(jy, jm);
+            const firstWd = firstWeekdayOfJalali(jy, jm);
+            const [tjy, tjm, tjd] = todayJalali();
+            const [sjy, sjm, sjd] = state.selectedDate;
+            let row = 0, col = firstWd;
+            for (let d = 1; d <= days; d++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'day-btn';
+                btn.textContent = d;
+                const isFriday = col === 6;
+                const isToday = (jy === tjy && jm === tjm && d === tjd);
+                const isSelected = (jy === sjy && jm === sjm && d === sjd);
+                if (isSelected) btn.classList.add('selected');
+                else if (isToday) btn.classList.add('today');
+                else if (isFriday) btn.classList.add('weekend');
+                btn.addEventListener('click', () => {
+                    state.selectedDate = [jy, jm, d];
+                    updateDateText();
+                    closeCalendar();
+                });
+                const cell = document.createElement('div');
+                cell.style.gridColumn = (col + 1);
+                cell.style.gridRow = (row + 1);
+                cell.appendChild(btn);
+                grid.appendChild(cell);
+                col++;
+                if (col > 6) { col = 0; row++; }
+            }
+        }
+
+        function updateDateText() {
+            const [y, m, d] = state.selectedDate;
+            $('dateText').textContent = `${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+        }
+
+        function openCalendar() {
+            const [y, m] = state.selectedDate;
+            state.calendarYear = y;
+            state.calendarMonth = m;
+            renderCalendar();
+            $('calendarModal').classList.remove('hidden');
+        }
+
+        function closeCalendar() {
+            $('calendarModal').classList.add('hidden');
+        }
+
+        $('dateBtn').addEventListener('click', openCalendar);
+
+        $('prevMonth').addEventListener('click', () => {
+            if (state.calendarMonth === 1) {
+                state.calendarMonth = 12; state.calendarYear--;
+            } else { state.calendarMonth--; }
+            renderCalendar();
+        });
+
+        $('nextMonth').addEventListener('click', () => {
+            if (state.calendarMonth === 12) {
+                state.calendarMonth = 1; state.calendarYear++;
+            } else { state.calendarMonth++; }
+            renderCalendar();
+        });
+
+        $('todayBtn').addEventListener('click', () => {
+            state.selectedDate = todayJalali();
+            updateDateText();
+            closeCalendar();
+        });
+
+        $('cancelBtn').addEventListener('click', closeCalendar);
+
+        // ═══════════════════════════════════════════════════════
+        // 🚀 لایسنس: Generate
+        // ═══════════════════════════════════════════════════════
+
+        $('generateBtn').addEventListener('click', async () => {
+            if (!state.privateKey) {
+                showToast('ابتدا کلید خصوصی را بارگذاری کنید', 'error');
+                return;
+            }
+            const customer = $('customer').value.trim();
+            const hwid = $('hwid').value.trim();
+            const type = $('licenseType').value;
+            if (!customer) { showToast('نام مشتری را وارد کنید', 'error'); return; }
+            if (!hwid || hwid.length < 16) { showToast('HWID نامعتبر', 'error'); return; }
+
+            let expiresISO = null;
+            if (type === 'subscription') {
+                const [jy, jm, jd] = state.selectedDate;
+                const [gy, gm, gd] = j2g(jy, jm, jd);
+                const selDate = new Date(gy, gm-1, gd);
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (selDate < today) {
+                    showToast('تاریخ انقضا نمی‌تواند در گذشته باشد', 'error');
+                    return;
+                }
+                expiresISO = `${gy}-${String(gm).padStart(2,'0')}-${String(gd).padStart(2,'0')}`;
+            }
+
+            try {
+                $('generateBtn').disabled = true;
+                $('generateBtn').textContent = '⏳ در حال تولید...';
+                const license = await generateLicense(state.privateKey, customer, hwid, type, expiresISO);
+                $('result').value = license;
+                $('resultCard').classList.remove('hidden');
+                state.currentFilename = 'license_' + customer.replace(/\s/g, '_').slice(0, 20) + '_' + todayGregorianISO().replace(/-/g, '') + '.lic';
+                showToast('لایسنس تولید شد!', 'success');
+            } catch (err) {
+                showToast('خطا: ' + err.message, 'error');
+            } finally {
+                $('generateBtn').disabled = false;
+                $('generateBtn').textContent = '💾 تولید و ذخیره لایسنس';
+            }
+        });
+
+        $('copyBtn').addEventListener('click', async () => {
+            const text = $('result').value;
+            if (!text) return;
+            const ok = await copyTextToClipboard(text);
+            if (ok) showToast('کپی شد!', 'success');
+            else { showToast('کپی نشد — پنجره دستی باز شد', 'info'); showCopyFallbackModal(text); }
+        });
+
+        $('shareBtn').addEventListener('click', async () => {
+            const text = $('result').value;
+            if (!text) return;
+            const filename = state.currentFilename || 'license.lic';
+            const blob = new Blob([text], { type: 'application/octet-stream' });
+            const file = new File([blob], filename, { type: 'application/octet-stream' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                try {
+                    await navigator.share({ files: [file], title: 'لایسنس Ghadir App' });
+                    showToast('ارسال شد', 'success');
+                    return;
+                } catch (err) { if (err.name === 'AbortError') return; }
+            }
+            if (navigator.share) {
+                try { await navigator.share({ title: 'لایسنس', text: text }); return; }
+                catch (err) { if (err.name === 'AbortError') return; }
+            }
+            showToast('اشتراک پشتیبانی نمی‌شود', 'error');
+        });
+
+        $('saveBtn').addEventListener('click', () => {
+            const text = $('result').value;
+            if (!text) return;
+            const filename = state.currentFilename || 'license.lic';
+            const blob = new Blob([text], { type: 'application/octet-stream' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.style.display = 'none';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 1000);
+            showToast('فایل ذخیره شد', 'success');
+            setTimeout(() => { showToast('اگر .txt اضافه شد، حذفش کن', 'info'); }, 1500);
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 🚀 کد ریست: Generate
+        // ═══════════════════════════════════════════════════════
+
+        $('resetDateType').addEventListener('change', (e) => {
+            const isCustom = e.target.value === 'custom';
+            $('resetCustomDateSection').classList.toggle('hidden', !isCustom);
+        });
+
+        $('resetGenerateBtn').addEventListener('click', async () => {
+            const rawHwid = $('resetHwid').value.trim();
+            if (!rawHwid) { showToast('HWID را وارد کنید', 'error'); return; }
+
+            const hwid = normalizeHwid(rawHwid);
+            if (hwid.length !== 19 || hwid.split('-').length !== 4) {
+                showToast('فرمت HWID نامعتبر (XXXX-XXXX-XXXX-XXXX)', 'error');
+                return;
+            }
+
+            let targetDate = todayGregorianISO();
+            if ($('resetDateType').value === 'custom') {
+                const customDate = $('resetCustomDate').value.trim();
+                if (!customDate) {
+                    showToast('تاریخ دلخواه را وارد کنید (YYYY-MM-DD)', 'error');
+                    return;
+                }
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(customDate)) {
+                    showToast('فرمت تاریخ: YYYY-MM-DD', 'error');
+                    return;
+                }
+                const d = new Date(customDate);
+                if (isNaN(d.getTime())) {
+                    showToast('تاریخ نامعتبر', 'error');
+                    return;
+                }
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                const diff = Math.abs((d - today) / (24 * 60 * 60 * 1000));
+                if (diff > 30) {
+                    showToast('تاریخ باید ±۳۰ روز از امروز باشد', 'error');
+                    return;
+                }
+                targetDate = customDate;
+            }
+
+            try {
+                $('resetGenerateBtn').disabled = true;
+                $('resetGenerateBtn').textContent = '⏳ در حال تولید...';
+
+                const code = await computeResetCode(hwid, targetDate);
+
+                state.resetCurrentCode = code;
+                state.resetCurrentHwid = hwid;
+                state.resetCurrentCustomer = $('resetCustomer').value.trim();
+
+                $('resetCodeDisplay').textContent = code;
+                const infoDiv = $('resetInfoDisplay');
+                infoDiv.innerHTML = '';
+
+                const l1 = document.createElement('div');
+                l1.innerHTML = '👤 HWID: <b></b>';
+                l1.querySelector('b').textContent = hwid;
+                infoDiv.appendChild(l1);
+
+                const l2 = document.createElement('div');
+                l2.innerHTML = '📅 تاریخ تولید: <b></b>';
+                l2.querySelector('b').textContent = targetDate;
+                infoDiv.appendChild(l2);
+
+                if (state.resetCurrentCustomer) {
+                    const l3 = document.createElement('div');
+                    l3.innerHTML = '🏢 مشتری: <b></b>';
+                    l3.querySelector('b').textContent = state.resetCurrentCustomer;
+                    infoDiv.appendChild(l3);
+                }
+
+                $('resetResultCard').classList.remove('hidden');
+
+                saveResetHistory({
+                    timestamp: new Date().toISOString(),
+                    hwid: hwid,
+                    code: code,
+                    customer: state.resetCurrentCustomer,
+                    note: $('resetNote').value.trim(),
+                });
+
+                showToast('کد ریست تولید شد!', 'success');
+            } catch (err) {
+                showToast('خطا: ' + err.message, 'error');
+            } finally {
+                $('resetGenerateBtn').disabled = false;
+                $('resetGenerateBtn').textContent = '🔓 تولید کد ریست';
+            }
+        });
+
+        $('resetCopyBtn').addEventListener('click', async () => {
+            const code = state.resetCurrentCode;
+            if (!code) return;
+            const ok = await copyTextToClipboard(code);
+            if (ok) showToast('کد کپی شد!', 'success');
+            else { showToast('کپی نشد', 'info'); showCopyFallbackModal(code); }
+        });
+
+        $('resetCopyMsgBtn').addEventListener('click', async () => {
+            const code = state.resetCurrentCode;
+            if (!code) return;
+            const customer = state.resetCurrentCustomer;
+            const greeting = customer ? `سلام ${customer} عزیز،` : 'سلام،';
+            const message = `${greeting}\n\nکد ریست نرم‌افزار شما:\n🔑 ${code}\n\n⚠️ این کد فقط یک بار قابل استفاده است.\nلطفاً در پنجره «رفع مسدودی» نرم‌افزار وارد کنید.`;
+            const ok = await copyTextToClipboard(message);
+            if (ok) showToast('پیام کپی شد!', 'success');
+            else { showToast('کپی نشد', 'info'); showCopyFallbackModal(message); }
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 📚 تاریخچه (localStorage)
+        // ═══════════════════════════════════════════════════════
+
+        const HISTORY_KEY = 'ghadir_reset_history_v1';
+        const MAX_HISTORY = 100;
+
+        function loadResetHistory() {
+            try {
+                const raw = localStorage.getItem(HISTORY_KEY);
+                if (!raw) return [];
+                return JSON.parse(raw) || [];
+            } catch (e) { return []; }
+        }
+
+        function saveResetHistory(entry) {
+            try {
+                let history = loadResetHistory();
+                history.unshift(entry);
+                history = history.slice(0, MAX_HISTORY);
+                localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+                renderResetHistory();
+            } catch (e) {}
+        }
+
+        function clearResetHistory() {
+            try {
+                localStorage.removeItem(HISTORY_KEY);
+                renderResetHistory();
+                showToast('تاریخچه پاک شد', 'success');
+            } catch (e) {}
+        }
+
+        function renderResetHistory() {
+            const container = $('resetHistory');
+            const history = loadResetHistory();
+            if (history.length === 0) {
+                container.innerHTML = '<p style="color:#95a5a6; font-size:12px; text-align:center; padding:12px;">تاریخچه خالی است</p>';
+                return;
+            }
+            container.innerHTML = '';
+            history.slice(0, 20).forEach((entry) => {
+                const div = document.createElement('div');
+                div.className = 'history-item';
+
+                let tsDisplay = entry.timestamp || '';
+                try {
+                    const dt = new Date(entry.timestamp);
+                    tsDisplay = dt.toLocaleString('fa-IR');
+                } catch (e) {}
+
+                const topRow = document.createElement('div');
+                topRow.style.cssText = 'display:flex; justify-content:space-between; margin-bottom:4px;';
+
+                const codeSpan = document.createElement('span');
+                codeSpan.className = 'h-code';
+                codeSpan.textContent = entry.code || '';
+
+                const timeSpan = document.createElement('span');
+                timeSpan.style.cssText = 'color:#95a5a6; font-size:10px;';
+                timeSpan.textContent = tsDisplay;
+
+                topRow.appendChild(codeSpan);
+                topRow.appendChild(timeSpan);
+                div.appendChild(topRow);
+
+                const hwidDiv = document.createElement('div');
+                hwidDiv.style.cssText = 'color:#7f8c8d; font-size:10px;';
+                hwidDiv.textContent = entry.hwid || '';
+                div.appendChild(hwidDiv);
+
+                if (entry.customer) {
+                    const custDiv = document.createElement('div');
+                    custDiv.style.cssText = 'color:#2c3e50; font-size:11px; margin-top:2px;';
+                    custDiv.textContent = `👤 ${entry.customer}`;
+                    div.appendChild(custDiv);
+                }
+
+                div.addEventListener('click', async () => {
+                    const ok = await copyTextToClipboard(entry.code || '');
+                    if (ok) showToast('کد کپی شد!', 'success');
+                });
+                container.appendChild(div);
+            });
+        }
+
+        $('clearResetHistoryBtn').addEventListener('click', () => {
+            if (confirm('آیا مطمئنید تاریخچه پاک شود؟')) {
+                clearResetHistory();
+            }
+        });
+
+        // ═══════════════════════════════════════════════════════
+        // 🔧 راه‌اندازی
+        // ═══════════════════════════════════════════════════════
+
+        updateDateText();
+        renderResetHistory();
+
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
+        }
+    </script>
+</body>
+</html>
+
